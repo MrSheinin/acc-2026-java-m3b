@@ -17,17 +17,31 @@ public class Order {
 
     public void addItem(OrderItem item){
         // TODO: prevent adding items if order is already paid
+        if (item == null){
+            throw new IllegalStateException("Item cannot be null");
+        }
+        if (status == OrderStatus.PAID){
+            throw new IllegalArgumentException("Can't add items for already paid order.");
+        }
         items.add(item);
     }
 
     public double calculateTotal(){
         // TODO: calculate total from all order items (including discounts)
-        return 0;
+        double regularPrice = 0;
+        for (OrderItem item : items){
+            regularPrice += item.calculateTotal();
+        }
+        return discount.apply(regularPrice);
     }
 
     public void markAsPaid(){
         // TODO: validate order is not empty
-        this.status = OrderStatus.PAID;
+        if (!(items.isEmpty())){
+            this.status = OrderStatus.PAID;
+        } else {
+            throw new IllegalStateException("Cannot mark empty order as paid.");
+        }
     }
 
     public void applyDiscount(Discount discount){
@@ -63,6 +77,9 @@ public class Order {
         }
         public Order build(){
             // TODO: validate customerName
+            if (customerName == null || customerName.isBlank()){
+                throw new IllegalArgumentException("Customer name must not be blank.");
+            }
             return new Order(this);
         }
     }
