@@ -15,6 +15,24 @@ public class CreditCardPayment extends PaymentMethod {
     @Override
     public PaymentResult processPayment(double amount) {
         // TODO: add basic validations
-        return new PaymentResult(true, "Paid " + amount + " using credit card ending with " + cardNumber.substring(cardNumber.length() - 4));
+        PaymentResult failureResult = findValidationError();
+        if (failureResult != null) return failureResult;
+
+        return new PaymentResult(true, "Paid " + amount + " using credit card ending with "
+                + cardNumber.substring(cardNumber.length() - 4)
+                + " by " + cardHolderName);
+    }
+
+    private PaymentResult findValidationError() {
+        if (cardNumber == null || cardNumber.isBlank()){
+            return new PaymentResult(false, "Card number must not be blank");
+        }
+        if (cardNumber.length() < 12) {
+            return new PaymentResult(false, "Cards number should contain at least 12 numbers");
+        }
+        if (cardHolderName == null || cardHolderName.isBlank()){
+            return new PaymentResult(false, "Cards holder name must not be blank");
+        }
+        return null;
     }
 }

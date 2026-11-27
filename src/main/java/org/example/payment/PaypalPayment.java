@@ -7,11 +7,14 @@ public class PaypalPayment extends PaymentMethod {
 
     public PaypalPayment(String email) {
         super("PayPal");
+        if (email == null || email.isBlank() || !email.contains("@")){
+            throw new IllegalArgumentException("Email should contain `@` ");
+        }
         this.email = email;
     }
 
     @Override
-    public PaymentResult processPayment(double amount) {
-        return new PaymentResult(true, "Paid " + amount + " using PayPal");
+    protected PaymentResult processPayment(double amount) {
+        return new PaymentResult(true, email + " paid " + amount + " using PayPal");
     }
 }
