@@ -20,6 +20,10 @@ public class PaymentProcessor {
             return new PaymentResult(false, "Order is already paid");
         }
 
+        if (paymentMethod == null){
+            return new PaymentResult(false, "payment method doesn't exist");
+        }
+
         PaymentResult result = paymentMethod.pay(order.calculateTotal());
 
         if(result.isSuccessful()){
