@@ -3,7 +3,7 @@ package org.example.model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Order {
+public class  Order {
     private final String customerName;
     private final List<OrderItem> items;
     private OrderStatus status;
@@ -18,21 +18,25 @@ public class Order {
     public void addItem(OrderItem item){
         // TODO: prevent adding items if order is already paid
         if (item == null){
-            throw new IllegalStateException("Item cannot be null");
+            throw new IllegalArgumentException("Item cannot be null");
         }
         if (status == OrderStatus.PAID){
-            throw new IllegalArgumentException("Can't add items for already paid order.");
+            throw new IllegalStateException("Can't add items for already paid order.");
         }
         items.add(item);
     }
 
     public double calculateTotal(){
         // TODO: calculate total from all order items (including discounts)
+        return discount.apply(calculateOriginalPrice());
+    }
+
+    public double calculateOriginalPrice(){
         double regularPrice = 0;
         for (OrderItem item : items){
             regularPrice += item.calculateTotal();
         }
-        return discount.apply(regularPrice);
+        return regularPrice;
     }
 
     public void markAsPaid(){
@@ -45,7 +49,7 @@ public class Order {
     }
 
     public void applyDiscount(Discount discount){
-        this.discount = discount;
+        this.discount = (discount != null) ? discount : new NoDiscount();
     }
 
     public boolean isPaid(){
