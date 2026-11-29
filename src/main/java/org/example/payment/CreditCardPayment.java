@@ -13,7 +13,7 @@ public class CreditCardPayment extends PaymentMethod {
     }
 
     @Override
-    public PaymentResult processPayment(double amount) {
+    protected PaymentResult processPayment(double amount) {
         // TODO: add basic validations
         PaymentResult failureResult = findValidationError();
         if (failureResult != null) return failureResult;
