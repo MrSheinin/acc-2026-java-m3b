@@ -5,8 +5,6 @@ import org.example.model.PaymentResult;
 
 public class PaymentProcessor {
     public PaymentResult process(Order order, PaymentMethod paymentMethod){
-        // TODO: prevent paying already paid orders
-        // TODO: prevent paying empty orders
 
         if (order == null) {
             return new PaymentResult(false, "Order cannot be null.");
@@ -24,7 +22,7 @@ public class PaymentProcessor {
             return new PaymentResult(false, "payment method doesn't exist");
         }
 
-        PaymentResult result = paymentMethod.pay(order.calculateTotal());
+        PaymentResult result = paymentMethod.pay(order.calculateWithTaxes());
 
         if(result.isSuccessful()){
             order.markAsPaid();
