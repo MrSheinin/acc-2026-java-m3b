@@ -19,7 +19,7 @@ public class CryptoPayment extends PaymentMethod {
 
         balance -= amount;
 
-        return new PaymentResult(true, "Paid " + amount + " using crypto");
+        return new PaymentResult(true, "Paid " + amount + " " + getCurrency() + " using crypto");
     }
 
     private PaymentResult findValidationError(double amount) {

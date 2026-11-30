@@ -18,7 +18,7 @@ public class GiftCardPayment extends PaymentMethod{
         if (failureResult != null) return failureResult;
 
         balance -= amount;
-        return new PaymentResult(true, "Paid " + amount + " using gift card " + code);
+        return new PaymentResult(true, "Paid " + amount + " " + getCurrency() + " using gift card " + code);
     }
 
     private PaymentResult findValidationError(double amount) {

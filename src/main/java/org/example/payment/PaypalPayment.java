@@ -15,7 +15,7 @@ public class PaypalPayment extends PaymentMethod {
         PaymentResult failureResult = findValidationError();
         if (failureResult != null) return failureResult;
 
-        return new PaymentResult(true, email + " paid " + amount + " using PayPal");
+        return new PaymentResult(true, email + " paid " + amount + " " + getCurrency() + " using PayPal");
     }
 
     private PaymentResult findValidationError() {

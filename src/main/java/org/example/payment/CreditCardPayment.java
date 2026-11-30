@@ -14,11 +14,10 @@ public class CreditCardPayment extends PaymentMethod {
 
     @Override
     protected PaymentResult processPayment(double amount) {
-        // TODO: add basic validations
         PaymentResult failureResult = findValidationError();
         if (failureResult != null) return failureResult;
 
-        return new PaymentResult(true, "Paid " + amount + " using credit card ending with "
+        return new PaymentResult(true, "Paid " + amount + " " + getCurrency() + " using credit card ending with "
                 + cardNumber.substring(cardNumber.length() - 4)
                 + " by " + cardHolderName);
     }
