@@ -1,5 +1,7 @@
 package org.example.model;
 
+import org.example.config.AppConfig;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,7 +18,6 @@ public class  Order {
     }
 
     public void addItem(OrderItem item){
-        // TODO: prevent adding items if order is already paid
         if (item == null){
             throw new IllegalArgumentException("Item cannot be null");
         }
@@ -24,11 +25,6 @@ public class  Order {
             throw new IllegalStateException("Can't add items for already paid order.");
         }
         items.add(item);
-    }
-
-    public double calculateTotal(){
-        // TODO: calculate total from all order items (including discounts)
-        return discount.apply(calculateOriginalPrice());
     }
 
     public double calculateOriginalPrice(){
@@ -39,8 +35,15 @@ public class  Order {
         return regularPrice;
     }
 
+    public double calculateWithDiscount(){
+        return discount.apply(calculateOriginalPrice());
+    }
+
+    public double calculateWithTaxes(){
+        return calculateWithDiscount() + calculateWithDiscount()* AppConfig.getInstance().getTaxRate();
+    }
+
     public void markAsPaid(){
-        // TODO: validate order is not empty
         if (!(items.isEmpty())){
             this.status = OrderStatus.PAID;
         } else {
@@ -70,7 +73,7 @@ public class  Order {
     }
     public static class Builder{
         private String customerName;
-        private List<OrderItem> items = new ArrayList<>();
+        private final List<OrderItem> items = new ArrayList<>();
         public Builder customerName(String customerName){
             this.customerName = customerName;
             return this;
@@ -80,7 +83,6 @@ public class  Order {
             return this;
         }
         public Order build(){
-            // TODO: validate customerName
             if (customerName == null || customerName.isBlank()){
                 throw new IllegalArgumentException("Customer name must not be blank.");
             }
