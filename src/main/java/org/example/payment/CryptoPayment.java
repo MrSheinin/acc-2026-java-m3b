@@ -3,12 +3,12 @@ package org.example.payment;
 import org.example.model.PaymentResult;
 
 public class CryptoPayment extends PaymentMethod {
-    private final String privateKey;
+    private final String walletAddress;
     private double balance;
 
-    public CryptoPayment(String privateKey, double balance) {
+    public CryptoPayment(String walletAddress, double balance) {
         super("Crypto");
-        this.privateKey = privateKey;
+        this.walletAddress = walletAddress;
         this.balance = balance;
     }
 
@@ -23,11 +23,8 @@ public class CryptoPayment extends PaymentMethod {
     }
 
     private PaymentResult findValidationError(double amount) {
-        if (privateKey == null || privateKey.isBlank()){
-            return new PaymentResult(false, "Payment key must not be blank");
-        }
-        if (balance < 0){
-            return new PaymentResult(false, "Crypto wallet balance must not be negative");
+        if (walletAddress == null || walletAddress.isBlank()){
+            return new PaymentResult(false, "Wallet address must not be blank");
         }
         if (balance < amount){
             return new PaymentResult(false, "Not enough balance on the crypto wallet");

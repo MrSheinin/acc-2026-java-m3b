@@ -6,10 +6,6 @@ import org.example.model.PaymentResult;
 public class PaymentProcessor {
     public PaymentResult process(Order order, PaymentMethod paymentMethod){
 
-        if (order == null) {
-            return new PaymentResult(false, "Order cannot be null.");
-        }
-
         if (order.getItems() == null || order.getItems().isEmpty()){
             return new PaymentResult(false, "Can't process payment for empty orders");
         }

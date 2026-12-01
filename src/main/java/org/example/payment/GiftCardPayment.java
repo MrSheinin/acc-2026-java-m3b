@@ -25,9 +25,6 @@ public class GiftCardPayment extends PaymentMethod{
         if (code == null || code.isBlank()){
             return new PaymentResult(false, "Gift card code must not be blank");
         }
-        if (balance < 0){
-            return new PaymentResult(false, "Gift card balance must not be negative");
-        }
         if (balance < amount){
             return new PaymentResult(false, "Not enough balance on the gift card " + code);
         }

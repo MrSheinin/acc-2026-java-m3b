@@ -14,7 +14,7 @@ public class PaymentMethodFactory {
         return new GiftCardPayment(code, balance);
     }
 
-    public static PaymentMethod createCryptoPayment(String privateKey, double balance){
-        return new CryptoPayment(privateKey, balance);
+    public static PaymentMethod createCryptoPayment(String walletAddress, double balance){
+        return new CryptoPayment(walletAddress, balance);
     }
 }

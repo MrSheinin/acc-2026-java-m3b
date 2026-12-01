@@ -28,27 +28,19 @@ public class ConsoleMenu {
 
             int option = readInt("Choose an option: ");
 
-            switch (option) {
-                case 1 -> {
-                    try {
-                        createOrder();
-                    } catch (IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
-                    }
+            try {
+                switch (option) {
+                    case 1 -> createOrder();
+                    case 2 -> addItem();
+                    case 3 -> viewOrder();
+                    case 4 -> payOrder();
+                    case 5 -> listOrders();
+                    case 6 -> selectOrder();
+                    case 0 -> running = false;
+                    default -> System.out.println("Invalid option");
                 }
-                case 2 -> addItem();
-                case 3 -> viewOrder();
-                case 4 -> {
-                    try {
-                        payOrder();
-                    } catch (IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
-                    }
-                }
-                case 5 -> listOrders();
-                case 6 -> selectOrder();
-                case 0 -> running = false;
-                default -> System.out.println("Invalid option");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
         }
     }
@@ -170,11 +162,11 @@ public class ConsoleMenu {
     }
 
     private PaymentMethod createCryptoPayment() {
-        System.out.println("Crypto wallet private key: ");
-        String privateKey = scanner.nextLine();
+        System.out.println("Crypto wallet address: ");
+        String walletAddress = scanner.nextLine();
 
         double balance = readDouble("Wallet balance: ");
-        return PaymentMethodFactory.createCryptoPayment(privateKey, balance);
+        return PaymentMethodFactory.createCryptoPayment(walletAddress, balance);
     }
 
     private PaymentMethod createCreditCardPayment() {

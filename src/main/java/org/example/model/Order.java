@@ -42,15 +42,15 @@ public class Order {
     }
 
     public double calculateWithTaxes() {
-        return calculateWithDiscount() + calculateWithDiscount() * AppConfig.getInstance().getTaxRate();
+        double discounted = calculateWithDiscount();
+        return discounted + discounted * AppConfig.getInstance().getTaxRate();
     }
 
     public void markAsPaid() {
-        if (!(items.isEmpty())) {
-            this.status = OrderStatus.PAID;
-        } else {
+        if (items.isEmpty()) {
             throw new IllegalStateException("Cannot mark empty order as paid.");
         }
+        this.status = OrderStatus.PAID;
     }
 
     public void applyDiscount(Discount discount) {
@@ -87,9 +87,6 @@ public class Order {
         private final List<OrderItem> items = new ArrayList<>();
 
         public Builder id(int id) {
-            if (id <= 0) {
-                throw new IllegalArgumentException("Id must be greater than 0.");
-            }
             this.id = id;
             return this;
         }
