@@ -1,9 +1,10 @@
 package org.example.payment;
-
+import org.example.config.AppConfig;
 import org.example.model.PaymentResult;
 
 public abstract class PaymentMethod {
     private final String providerName;
+    private final String currency = AppConfig.getInstance().getCurrency();
     protected PaymentMethod(String providerName){
         this.providerName = providerName;
     }
@@ -17,5 +18,9 @@ public abstract class PaymentMethod {
     protected abstract PaymentResult processPayment(double amount);
     public String getProviderName() {
         return providerName;
+    }
+
+    public String getCurrency() {
+        return currency;
     }
 }

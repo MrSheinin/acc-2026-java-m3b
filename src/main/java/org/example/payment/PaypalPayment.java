@@ -11,7 +11,17 @@ public class PaypalPayment extends PaymentMethod {
     }
 
     @Override
-    public PaymentResult processPayment(double amount) {
-        return new PaymentResult(true, "Paid " + amount + " using PayPal");
+    protected PaymentResult processPayment(double amount) {
+        PaymentResult failureResult = findValidationError();
+        if (failureResult != null) return failureResult;
+
+        return new PaymentResult(true, email + " paid " + amount + " " + getCurrency() + " using PayPal");
+    }
+
+    private PaymentResult findValidationError() {
+        if (email == null || email.isBlank() || !email.contains("@")){
+            return new PaymentResult(false, email + " Email should contain `@` ");
+        }
+        return null;
     }
 }

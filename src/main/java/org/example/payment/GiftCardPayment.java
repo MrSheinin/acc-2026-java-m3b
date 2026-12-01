@@ -7,12 +7,27 @@ public class GiftCardPayment extends PaymentMethod{
     private double balance;
 
     public GiftCardPayment(String code, double balance) {
-        // TODO: contructor
+        super("Gift card");
+        this.code = code;
+        this.balance = balance;
     }
 
     @Override
-    public PaymentResult processPayment(double amount){
-        // TODO: check if balance is enough
-        return new PaymentResult(true, "Paid " + amount + " using gift card");
+    protected PaymentResult processPayment(double amount) {
+        PaymentResult failureResult = findValidationError(amount);
+        if (failureResult != null) return failureResult;
+
+        balance -= amount;
+        return new PaymentResult(true, "Paid " + amount + " " + getCurrency() + " using gift card " + code);
+    }
+
+    private PaymentResult findValidationError(double amount) {
+        if (code == null || code.isBlank()){
+            return new PaymentResult(false, "Gift card code must not be blank");
+        }
+        if (balance < amount){
+            return new PaymentResult(false, "Not enough balance on the gift card " + code);
+        }
+        return null;
     }
 }
